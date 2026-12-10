@@ -7,19 +7,11 @@ Tables: `loans`, `repayment_schedules`, `payments`.
 `loans.customer_id` and `loans.application_id` point to data in the other service (no cross-database foreign keys).
 
 ## Run (Eclipse)
-1. MySQL on `localhost:3306` (root / root). `finease_loan_db` is created automatically.
+1. MySQL on `localhost:3306`  finease_loan_db is created automatically.
 2. Import as Existing Maven Project → run `RepaymentServiceApplication`.
 3. Log in through the User-Loan service (port 8081) to get a JWT, then use it here.
 
-## Endpoints (http://localhost:8082)
-| Method | URL | Access |
-|---|---|---|
-| GET | /api/loans/my, /api/loans/{id} | logged-in (own loans; admin any) |
-| GET | /api/repayments/loan/{loanId} | logged-in (own) |
-| POST | /api/repayments/{installmentId}/pay  `{"paymentMethod":"UPI"}` | CUSTOMER (own) |
-| GET | /api/payments/my | logged-in |
-| GET | /api/admin/loan-stats | ADMIN |
-| POST | /internal/loans | service-to-service only (`X-Internal-Key`) |
+ 
 
 Rules: EMIs must be paid in order; methods UPI / NET_BANKING / CARD; past-due unpaid EMIs show as OVERDUE.
 The EMI formula is duplicated from the User-Loan service on purpose, so neither service depends on the other's code.
